@@ -32,18 +32,20 @@ socket.ioを使う
 
 # ユーザーオブジェクト (user)
 
-* user_key
-* nickname
-* token
+## user_key
+## nickname
+## profile_image_url
+## token
 
 # 投稿オブジェクト (post)
 
-* id
-* text
-* nickname
-* user_key
-* tags
-* created_at_ms
+## id
+## text
+## nickname
+## user_key
+## tags
+## created_at_ms
+## profile_image_url
 
 # タグの仕様
 
