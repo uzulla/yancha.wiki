@@ -8,26 +8,57 @@ socket.ioを使う
 
 # 認証
 
+うんたらかんたら
 
-# クライアントが発行するイベント
+# クライアントが発行する（サーバが受ける）イベント
 
-user message
+## user message
 
-token login
+## token login
 
-join tag
+## join tag
 
-サーバが発行するイベント
+# サーバが発行する（クライアントが受ける）イベント
 
-nicknames
+## nicknames
 
-announcement
+## announcement
 
-token login
+## token login
 
-join tag
+## join tag
 
-user message
+## user message
 
+# ユーザーオブジェクト (user)
 
+* user_key
+* nickname
+* token
 
+# 投稿オブジェクト (post)
+
+* id
+* text
+* nickname
+* user_key
+* tags
+* created_at_ms
+
+# タグの仕様
+
+post.text内で下記の正規表現で表される文字列はタグとして取り扱う
+
+## 正規表現
+ /(^| )#[\w]+( |$)/mg
+
+\wはマルチバイト文字含む
+
+## text内に含められるタグの最大数
+
+* 10?
+
+## 一つのタグの最大字数
+
+* 40?
+* マルチバイト文字の扱い？
