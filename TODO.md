@@ -1,5 +1,7 @@
 ## 急ぎで実装するもの
 * 各種Autopager機能 (uzulla
+* デザイン…
+* 名称…
 
 ## 実装するもの
 * TwitterなどへのRetweet的機能 (uzulla
