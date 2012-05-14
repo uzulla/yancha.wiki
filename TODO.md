@@ -6,6 +6,7 @@
 ## 実装するもの
 * TwitterなどへのRetweet的機能 (uzulla
 * Togetter的なまとめ機能 (uzulla
+* 発言のキーワード検索(ichigotake
 
 ## 実装したら面白いかなあ…
 * Ustream連携 
