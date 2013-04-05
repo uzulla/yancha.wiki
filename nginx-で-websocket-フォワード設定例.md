@@ -1,3 +1,4 @@
+nginx version: nginx/1.3.14 での例です
 >     server {
         listen       80;
         server_name  yancha.hachiojipm.org;
