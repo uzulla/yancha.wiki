@@ -1,113 +1,119 @@
 # yancha API(仮)仕様
 
-各APIのエンドポイントへパラメータを付けてHTTPリクエストを送ることで、yanchaへ発言を送信したり取得したりできる。
+## Login(トークンの取得)
 
-config.plにてAPIのエンドポイントの設定ができる。
+    APIパス: /login
 
-このページで示しているエンドポイントはデフォルト値。
+<table>
+  <tr>
+    <th nowrap>*必須</th>
+    <th nowrap>値</th>
+    <th nowrap>説明</th>
+    <th nowrap>備考</th>
+  </tr>
+  <tr>
+    <td>*</td>
+    <td>nick</td>
+    <td>ログイン時のニックネーム</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>token_only</td>
+    <td>トークンのみを取得します</td>
+    <td></td>
+  </tr>
+</table>
 
 ## Search API
 
-発言ログを取得できるAPI.
+発言ログを取得するAPI
 
-APIエンドポイント: /api/search
+    APIパス: /api/search
 
-[APIリクエストサンプル](https://gist.github.com/2440738)
+<table>
+  <tr>
+    <th nowrap>値</th>
+    <th nowrap>説明</th>
+    <th nowrap>デフォルト値</th>
+    <th nowrap>備考</th>
+  </tr>
+  <tr>
+    <td>id</td>
+    <td>指定の発言IDを抽出</td>
+    <td></td>
+    <td>カンマ区切りで複数指定可</td>
+  </tr>
+  <tr>
+    <td>tag</td>
+    <td>指定のタグが含まれる発言を抽出</td>
+    <td></td>
+    <td>カンマ区切りで複数指定可。複数指定した場合はAND検索になります</td>
+  </tr>
+  <tr>
+    <td>keyword</td>
+    <td>キーワードが含まれる発言を抽出</td>
+    <td></td>
+    <td>スペースもしくはカンマ区切りでAND検索になります</td>
+  </tr>
+  <tr>
+    <td>newer</td>
+    <td>より新しい発言を指定件数取得します</td>
+    <td></td>
+    <td>olderとの同時指定不可</td>
+  </tr>
+  <tr>
+    <td>older</td>
+    <td>より過去の発言を指定件数取得します</td>
+    <td></td>
+    <td>newerとの同時指定不可</td>
+  </tr>
+  <tr>
+    <td>time</td>
+    <td>UNIXタイムスタンプで発言の時間範囲を指定します</td>
+    <td></td>
+    <td>カンマ区切りの第1フィールド以上第2フィールド未満の発言を抽出</td>
+  </tr>
+  <tr>
+    <td>limit</td>
+    <td>取得件数の上限を指定します。</td>
+    <td>20</td>
+    <td>カンマ区切りで数値を指定する場合、<br>第1フィールドを *offset* 、第2フィールドを *limit* として指定</td>
+  </tr>
+  <tr>
+    <td>format</td>
+    <td>返すデータのフォーマットを指定します</td>
+    <td>json</td>
+    <td>"json" or "text"</td>
+  </tr>
+</table>
 
-### Search APIで指定可能なパラメータ
-
-yanchaサーバーに保存されている発言を取得するAPI。
-
-各パラメータに指定が無い場合は、デフォルトのものが適用される
-
-* 取得する件数を指定する
-
-最新の発言の$offset件目から$limit件の発言を取得する
-
-** 書式
-
-limit=$limit
-
-limit=$limit,$offset
-
-デフォルト:$offset = 0, $limit = 20
-
-
-* 特定の発言のみを取得する
-
-発言IDをカンマ区切りで指定して、該当の発言リストを取得する
-
-** 書式
-
-id=$id
-
-id=$id1,$id2,$id3....
-
-デフォルト:なし
-
-
-* 時間の範囲を指定する
-
-$from_timeから$to_timeの範囲にある発言を取得する
-
-$to_timeの指定がない場合は$from_timeからの全ての発言を取得する。
-
-** 書式
-
-取得する発言の投稿時間の範囲をエポックタイムで指定する。
-
-time=$from_time
-
-time=$from_time,$to_time
-
-デフォルト:なし
-
-* 特定のタグのみを抽出する
-
-取得する発言を指定したタグのみに絞り込む
-
-** 書式
-
-tag=$tag
-
-デフォルト: $tag=public
-
-* 取得するデータ形式を指定する
-
-発言リストのデータ形式を指定する。
-
-** 書式
-
-t=$format
-
-** 指定可能な形式 
-
-*** text
-
-*** json
-
-デフォルト：json
 
 ## Post API
 
-yanchaサーバーへ発言をポストするためのAPI。
+発言を投稿するAPI
 
-エンドポイント: /api/post
+クライアントは事前にログインしてtokenを取得している必要があります
 
-[APIリクエストサンプル](https://gist.github.com/2857485)
+    APIパス: /api/post
 
-
-クライアントは、事前にログインしてtokenを取得している必要がある。
-
-6/2時点ではtokenを事前に取得する仕組みはないので、現在Post APIを利用できるのはサーバー上に設置されているクライアントのみ。
-
-今後、サーバー外からのクライアントからもtokenを発行できるようにする予定。
-
-### 発言に必要なパラメータ
-
-ログイン済みユーザーのtokenと発言内容をPost APIのエンドポイントへ送信する。
-
-* token=$token
-
-* message=$text
-
+<table>
+  <tr>
+    <th nowrap>*必須</th>
+    <th nowrap>値</th>
+    <th nowrap>説明</th>
+    <th nowrap>備考</th>
+  </tr>
+  <tr>
+    <td>*</td>
+    <td>token</td>
+    <td>ログイン時に取得したトークンを指定します</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>*</td>
+    <td>message</td>
+    <td>投稿するメッセージを指定します</td>
+    <td>タグを指定する場合はmessageの中に含めて指定</td>
+  </tr>
+</table>
