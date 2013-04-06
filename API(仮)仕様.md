@@ -25,6 +25,12 @@
   </tr>
 </table>
 
+```perl
+### レスポンスサンプル
+# GET: /login?nick=yancha_boy&token_only=1
+87720937dfd30d0511c44f165e801e99c2fa69b41c665ba55bd8d23cd9c9c76a
+```
+
 ## Search API
 
 発言ログを取得するAPI
