@@ -18,7 +18,7 @@
     <td></td>
   </tr>
   <tr>
-    <td></td>
+    <td>*</td>
     <td>token_only</td>
     <td>トークンのみを取得します</td>
     <td></td>
