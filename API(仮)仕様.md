@@ -84,7 +84,7 @@
     <td>limit</td>
     <td>取得件数の上限を指定します。</td>
     <td>20</td>
-    <td>カンマ区切りで数値を指定する場合、<br>第1フィールドを *offset* 、第2フィールドを *limit* として指定</td>
+    <td>カンマ区切りの第2フィールドに *offset* を指定可能</td>
   </tr>
   <tr>
     <td>format</td>
