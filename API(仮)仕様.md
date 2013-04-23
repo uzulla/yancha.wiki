@@ -87,6 +87,12 @@
     <td>カンマ区切りの第2フィールドに *offset* を指定可能</td>
   </tr>
   <tr>
+    <td>order</td>
+    <td>ソート順を指定します。カンマ区切りで複数指定可能</td>
+    <td></td>
+    <td>フィールド名の先頭に-(ハイフン)をつけると降順になります<br>例) -created_at,text</td>
+  </tr>
+  <tr>
     <td>format</td>
     <td>返すデータのフォーマットを指定します</td>
     <td>json</td>
