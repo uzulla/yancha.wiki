@@ -31,6 +31,36 @@
 87720937dfd30d0511c44f165e801e99c2fa69b41c665ba55bd8d23cd9c9c76a
 ```
 
+## Post API
+
+発言を投稿するAPI
+
+クライアントは事前にログインしてtokenを取得している必要があります
+
+    APIパス: /api/post
+
+<table>
+  <tr>
+    <th nowrap>*必須</th>
+    <th nowrap>値</th>
+    <th nowrap>説明</th>
+    <th nowrap>備考</th>
+  </tr>
+  <tr>
+    <td>*</td>
+    <td>token</td>
+    <td>ログイン時に取得したトークンを指定します</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>*</td>
+    <td>message</td>
+    <td>投稿するメッセージを指定します</td>
+    <td>タグを指定する場合はmessageの中に含めて指定</td>
+  </tr>
+</table>
+
+
 ## Search API
 
 発言ログを取得するAPI
@@ -97,35 +127,5 @@
     <td>返すデータのフォーマットを指定します</td>
     <td>json</td>
     <td>"json" or "text"</td>
-  </tr>
-</table>
-
-
-## Post API
-
-発言を投稿するAPI
-
-クライアントは事前にログインしてtokenを取得している必要があります
-
-    APIパス: /api/post
-
-<table>
-  <tr>
-    <th nowrap>*必須</th>
-    <th nowrap>値</th>
-    <th nowrap>説明</th>
-    <th nowrap>備考</th>
-  </tr>
-  <tr>
-    <td>*</td>
-    <td>token</td>
-    <td>ログイン時に取得したトークンを指定します</td>
-    <td></td>
-  </tr>
-  <tr>
-    <td>*</td>
-    <td>message</td>
-    <td>投稿するメッセージを指定します</td>
-    <td>タグを指定する場合はmessageの中に含めて指定</td>
   </tr>
 </table>
