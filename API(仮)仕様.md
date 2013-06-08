@@ -62,7 +62,7 @@
 
 ```
 POST: /api/post
-text=ohayou&token=yourtoken
+text=ohayou&token=87720937dfd30d0511c44f165e801e99c2fa69b41c665ba55bd8d23cd9c9c76a
 ```
 
 ## Search API
