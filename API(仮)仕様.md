@@ -2,7 +2,10 @@
 
 ## Login(トークンの取得)
 
-    APIパス: /login
+```
+GET: /login?nick=yancha_boy&token_only=1
+87720937dfd30d0511c44f165e801e99c2fa69b41c665ba55bd8d23cd9c9c76a
+```
 
 <table>
   <tr>
@@ -25,19 +28,16 @@
   </tr>
 </table>
 
-```
-### レスポンスサンプル
-# GET: /login?nick=yancha_boy&token_only=1
-87720937dfd30d0511c44f165e801e99c2fa69b41c665ba55bd8d23cd9c9c76a
-```
-
 ## Post API
 
 発言を投稿するAPI
 
 クライアントは事前にログインしてtokenを取得している必要があります
 
-    APIパス: /api/post
+```
+POST: /api/post
+text=ohayou&token=87720937dfd30d0511c44f165e801e99c2fa69b41c665ba55bd8d23cd9c9c76a
+```
 
 <table>
   <tr>
@@ -60,16 +60,15 @@
   </tr>
 </table>
 
-```
-POST: /api/post
-text=ohayou&token=87720937dfd30d0511c44f165e801e99c2fa69b41c665ba55bd8d23cd9c9c76a
-```
-
 ## Search API
 
 発言ログを取得するAPI
 
-    APIパス: /api/search
+
+```
+GET: /search?keyword=Hello
+[{"created_at_ms":"137067463912417","nickname":"ichigotake","profile_image_url":"http://a0.twimg.com/profile_images/3191665942/7f8b0c7b06522c4b2540a6816e10544c_normal.png","user_key":"twitter:150657117","tags":["PUBLIC"],"created_at_datetime":"2013-06-08 15:57:19","plusplus":"0","text":" Hello Yancha1 #PUBLIC","profile_url":"https://twitter.com/#!/ichigotake","id":"447"}]
+```
 
 <table>
   <tr>
@@ -133,8 +132,3 @@ text=ohayou&token=87720937dfd30d0511c44f165e801e99c2fa69b41c665ba55bd8d23cd9c9c7
     <td>"json" or "text"</td>
   </tr>
 </table>
-
-```
-GET: /search?keyword=Hello
-[{"created_at_ms":"137067463912417","nickname":"ichigotake","profile_image_url":"http://a0.twimg.com/profile_images/3191665942/7f8b0c7b06522c4b2540a6816e10544c_normal.png","user_key":"twitter:150657117","tags":["PUBLIC"],"created_at_datetime":"2013-06-08 15:57:19","plusplus":"0","text":" Hello Yancha1 #PUBLIC","profile_url":"https://twitter.com/#!/ichigotake","id":"447"}]
-```
