@@ -114,6 +114,12 @@ GET: /search?keyword=Hello
     <td>カンマ区切りの第1フィールド以上第2フィールド未満の発言を抽出</td>
   </tr>
   <tr>
+    <td>older_than_id</td>
+    <td>指定したPost未満のポストを取得できます。Offsetは無視されます。</td>
+    <td></td>
+    <td>ページング処理に利用されています。</td>
+  </tr>
+  <tr>
     <td>limit</td>
     <td>取得件数の上限を指定します</td>
     <td>20</td>
