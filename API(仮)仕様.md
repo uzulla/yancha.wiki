@@ -129,7 +129,7 @@ GET: /search?keyword=Hello
     <td>order</td>
     <td>ソート順を指定します。カンマ区切りで複数指定可能</td>
     <td></td>
-    <td>フィールド名の先頭に-(ハイフン)をつけると降順になります<br>例) -created_at,text</td>
+    <td>フィールド名の先頭に-(ハイフン)をつけると降順になります<br>例) -created_at_ms,text</td>
   </tr>
   <tr>
     <td>format</td>
