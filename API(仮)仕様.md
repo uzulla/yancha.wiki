@@ -26,6 +26,12 @@ GET: /login?nick=yancha_boy&token_only=1
     <td>トークンのみを取得します</td>
     <td></td>
   </tr>
+  <tr>
+    <td></td>
+    <td>callback_url</td>
+    <td>ログイン時のコールバックURLを指定します。コールバックのクエリーにはトークンが付与されています</td>
+    <td></td>
+  </tr>
 </table>
 
 ## Post API
