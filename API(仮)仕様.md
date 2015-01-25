@@ -60,7 +60,7 @@ text=ohayou&token=87720937dfd30d0511c44f165e801e99c2fa69b41c665ba55bd8d23cd9c9c7
   </tr>
   <tr>
     <td>*</td>
-    <td>message</td>
+    <td>text</td>
     <td>投稿するメッセージを指定します</td>
     <td>タグを指定する場合はmessageの中に含めて指定</td>
   </tr>
